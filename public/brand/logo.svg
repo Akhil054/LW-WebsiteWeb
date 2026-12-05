@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 36" width="180" height="36" role="img" aria-label="Lead Wisdom Solutions">
+  <defs>
+    <linearGradient id="lw-logo-mark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 2)">
+    <rect width="32" height="32" rx="9" fill="url(#lw-logo-mark)"/>
+    <path d="M9 9v14h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 13l2.5 10 3-7 3 7L25 9" fill="none" stroke="#A5F3FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="42" y="25" fill="#0F172A" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.4">LeadWisdom</text>
+</svg>
