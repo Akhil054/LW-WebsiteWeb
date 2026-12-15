@@ -11,10 +11,10 @@ export const SITE = {
   defaultDescription:
     'Lead Wisdom Solutions designs, develops and delivers scalable digital products and customized technology solutions that help businesses transform and grow.',
   logo: {
-    src: '/brand/logo.svg',
+    src: '/brand/leadwisdom-logo-light.png',
     alt: COMPANY.brandName,
-    width: 180,
-    height: 36,
+    width: 399,
+    height: 237,
   },
   ogImageAlt: `${COMPANY.brandName} — Building Innovative Products. Delivering Intelligent Technology Solutions.`,
   themeColor: '#0B1120',

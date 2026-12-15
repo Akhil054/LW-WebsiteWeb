@@ -6,20 +6,30 @@ import { ROUTES, ROUTE_BUILDERS } from '@/constants/routeConstants';
 export const MAIN_NAV: NavItem[] = [
   { id: 'home', label: 'Home', href: ROUTES.HOME },
   { id: 'about', label: 'About Us', href: ROUTES.ABOUT },
-  { id: 'products', label: 'Products', href: ROUTES.PRODUCTS, megaMenu: 'products' },
-  { id: 'services', label: 'Services', href: ROUTES.SERVICES, megaMenu: 'services' },
-  { id: 'industries', label: 'Industries', href: ROUTES.INDUSTRIES },
-  { id: 'technology', label: 'Technology & Ecosystem', href: ROUTES.TECHNOLOGY_ECOSYSTEM },
-  { id: 'customers', label: 'Our Customers', href: ROUTES.CUSTOMERS },
+  {
+    id: 'products-services',
+    label: 'Product & Services',
+    href: ROUTES.PRODUCTS,
+    megaMenu: 'products-services',
+  },
+  { id: 'customers', label: 'Customers', href: ROUTES.CUSTOMERS },
   { id: 'careers', label: 'Careers', href: ROUTES.CAREERS },
   { id: 'contact', label: 'Contact Us', href: ROUTES.CONTACT },
   { id: 'request-demo', label: 'Request a Demo', href: ROUTES.REQUEST_DEMO, isCta: true },
 ];
 
+const MEGA_MENU_SERVICE_IDS = new Set([
+  'custom-product-development',
+  'web-application-development',
+  'mobile-application-development',
+  'cloud-devops',
+  'ai-business-automation',
+]);
+
 export const MEGA_MENUS: MegaMenuConfig[] = [
   {
-    id: 'products',
-    label: 'Products',
+    id: 'products-services',
+    label: 'Product & Services',
     groups: [
       {
         title: 'Products',
@@ -30,24 +40,20 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
           icon: product.icon,
         })),
       },
-    ],
-    footer: { label: 'View all products', href: ROUTES.PRODUCTS },
-  },
-  {
-    id: 'services',
-    label: 'Services',
-    groups: [
       {
         title: 'Services',
-        links: SERVICES.map((service) => ({
-          label: service.name,
-          description: service.tagline,
-          href: ROUTE_BUILDERS.service(service.urlId),
-          icon: service.icon,
-        })),
+        links: SERVICES.filter((service) => MEGA_MENU_SERVICE_IDS.has(service.urlId)).map(
+          (service) => ({
+            label: service.name,
+            description: service.tagline,
+            href: ROUTE_BUILDERS.service(service.urlId),
+            icon: service.icon,
+          })
+        ),
       },
     ],
-    footer: { label: 'View all services', href: ROUTES.SERVICES },
+    footer: { label: 'View all products', href: ROUTES.PRODUCTS },
+    secondaryFooter: { label: 'View all services', href: ROUTES.SERVICES },
   },
 ];
 
@@ -58,15 +64,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     id: 'quick-links',
     title: 'Quick Links',
-    links: navLinks([
-      'about',
-      'industries',
-      'technology',
-      'customers',
-      'careers',
-      'contact',
-      'request-demo',
-    ]),
+    links: navLinks(['about', 'customers', 'careers', 'contact', 'request-demo']),
   },
   {
     id: 'products',

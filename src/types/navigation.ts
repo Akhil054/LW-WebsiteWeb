@@ -1,6 +1,6 @@
 import type { IconName } from './icon';
 
-export type MegaMenuId = 'products' | 'services';
+export type MegaMenuId = 'products-services';
 
 export interface NavItem {
   id: string;
@@ -27,6 +27,7 @@ export interface MegaMenuConfig {
   label: string;
   groups: MegaMenuGroup[];
   footer: { label: string; href: string };
+  secondaryFooter?: { label: string; href: string };
 }
 
 export interface FooterColumn {

@@ -50,11 +50,11 @@ test.describe('keyboard navigation', () => {
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
 
     await page.keyboard.press('Enter');
-    await tabUntilFocused(page, 'Services');
+    await tabUntilFocused(page, 'Product & Services');
     await page.keyboard.press('Enter');
-    await tabUntilFocused(page, 'Maintenance & Technical Support');
+    await tabUntilFocused(page, 'AI & Business Automation');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/services\/maintenance-technical-support$/);
+    await expect(page).toHaveURL(/\/services\/ai-business-automation$/);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
   });
@@ -62,8 +62,8 @@ test.describe('keyboard navigation', () => {
   test('desktop mega-menu works with the keyboard', async ({ page }, testInfo) => {
     test.skip(!isDesktop(testInfo), 'The inline mega-menu only shows at 1280px and wider');
     await page.goto('/');
-    await tabUntilFocused(page, 'Products');
-    const trigger = page.getByRole('button', { name: 'Products' });
+    await tabUntilFocused(page, 'Product & Services');
+    const trigger = page.getByRole('button', { name: 'Product & Services' });
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
     await page.keyboard.press('Enter');

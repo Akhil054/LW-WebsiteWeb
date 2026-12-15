@@ -26,8 +26,18 @@ export const HOME_PAGE = {
       },
       { label: 'Get in Touch', href: ROUTES.CONTACT, variant: 'ghost' },
     ] satisfies CtaLink[],
-    illustrationLabel: 'Illustration of a developer working at a laptop',
-    orbitLabel: 'Technologies we build with',
+    modelLabel: 'Interactive 3D Android Programmer robot',
+    interactionHint: 'Drag to explore',
+  },
+  about: {
+    title: 'About Lead Wisdom Solutions',
+    intro:
+      'A product-based IT company in Bengaluru and Paris building scalable digital products and customized technology solutions.',
+    paragraphs: [
+      'We combine product thinking, engineering and design to take ideas from first requirement to a scalable product, and to support it long after launch.',
+      'Our teams work across modern web, mobile, cloud, data and AI stacks for growing businesses across multiple industries.',
+    ],
+    viewAll: { label: 'More about us', href: ROUTES.ABOUT },
   },
   products: {
     title: 'Featured Products',
@@ -40,21 +50,16 @@ export const HOME_PAGE = {
     intro: 'One team for design, build, launch and support.',
     viewAll: { label: 'All services', href: ROUTES.SERVICES },
   },
-  technology: {
-    title: 'Technology & Collaboration',
-    intro: 'Cloud platforms, developer tools and business services our solutions work with.',
-    viewAll: { label: 'See the full ecosystem', href: ROUTES.TECHNOLOGY_ECOSYSTEM },
-  },
   customers: {
     title: 'Customer Portfolio',
     intro: 'A few of the teams running on our products.',
     limit: 3,
     viewAll: { label: 'All customers', href: ROUTES.CUSTOMERS },
   },
-  industries: {
-    title: 'Industries Served',
-    intro: 'Where our products and team have the most hands-on experience.',
-    viewAll: { label: 'How we work with each industry', href: ROUTES.INDUSTRIES },
+  careers: {
+    title: 'Careers at LeadWisdom',
+    intro: 'Join engineers and product builders shipping real platforms from Bengaluru and Paris.',
+    cta: { label: 'Explore open roles', href: ROUTES.CAREERS },
   },
   whyChooseUs: {
     title: 'Why Choose Us',

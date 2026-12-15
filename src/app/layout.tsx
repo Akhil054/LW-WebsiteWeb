@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   },
   description: SITE.defaultDescription,
   applicationName: SITE.name,
+  icons: {
+    icon: [{ url: '/icon.png', type: 'image/png' }],
+    shortcut: ['/icon.png'],
+    apple: [{ url: '/apple-icon', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
     siteName: SITE.name,
@@ -37,7 +42,6 @@ interface RootLayoutProps {
 }
 
 const RootLayout = ({ children }: RootLayoutProps) => (
- 
   <html lang={SITE.language} className={FONT_VARIABLES} suppressHydrationWarning>
     <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
       <SkipLink />

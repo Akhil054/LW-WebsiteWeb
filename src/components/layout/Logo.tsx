@@ -5,10 +5,10 @@ import { UI_LABELS } from '@/constants/uiConstants';
 import { cn } from '@/utils/cn';
 
 const LOGO = {
-  onLight: '/brand/leadwisdom-logo.png',
-  onDark: '/brand/leadwisdom-logo-on-dark.png',
-  width: 310,
-  height: 145,
+  onLight: '/brand/leadwisdom-logo-light.png',
+  onDark: '/brand/leadwisdom-logo-dark.png',
+  width: 399,
+  height: 237,
 } as const;
 
 export type LogoTone = 'auto' | 'dark' | 'light';
@@ -19,13 +19,20 @@ interface LogoProps {
   className?: string;
 }
 
-const IMAGE_CLASS = 'w-auto';
-const SIZE_CLASSES: Record<LogoTone, string> = { auto: 'h-16', dark: 'h-12', light: 'h-11' };
+const IMAGE_CLASS = 'w-auto object-contain bg-transparent';
+const SIZE_CLASSES: Record<LogoTone, string> = {
+  auto: 'h-13 sm:h-14',
+  dark: 'h-13',
+  light: 'h-12',
+};
 
 export const Logo = ({ brandName, tone = 'auto', className }: LogoProps) => (
   <Link
     href={ROUTES.HOME}
-    className={cn('inline-flex min-h-11 shrink-0 items-center rounded-input', className)}
+    className={cn(
+      'inline-flex min-h-11 shrink-0 items-center rounded-input bg-transparent',
+      className
+    )}
   >
     {tone !== 'light' && (
       <Image
@@ -33,6 +40,8 @@ export const Logo = ({ brandName, tone = 'auto', className }: LogoProps) => (
         alt={UI_LABELS.HOME_LINK(brandName)}
         width={LOGO.width}
         height={LOGO.height}
+        sizes="180px"
+        unoptimized
         priority={tone === 'auto'}
         className={cn(
           IMAGE_CLASS,
@@ -47,6 +56,8 @@ export const Logo = ({ brandName, tone = 'auto', className }: LogoProps) => (
         alt={UI_LABELS.HOME_LINK(brandName)}
         width={LOGO.width}
         height={LOGO.height}
+        sizes="180px"
+        unoptimized
         priority={tone === 'auto'}
         className={cn(
           IMAGE_CLASS,

@@ -124,6 +124,15 @@ export const MobileNav = ({ items, megaMenus, logo }: MobileNavProps) => {
                                 `${MOBILE_NAV_LINK_CLASS} text-primary`
                               )}
                             </li>
+                            {menu.secondaryFooter && (
+                              <li>
+                                {renderLink(
+                                  menu.secondaryFooter.href,
+                                  menu.secondaryFooter.label,
+                                  `${MOBILE_NAV_LINK_CLASS} text-primary`
+                                )}
+                              </li>
+                            )}
                           </ul>
                         ),
                       },

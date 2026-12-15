@@ -6,9 +6,9 @@
   --color-*: initial;
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-secondary: #7c3aed;
+  --color-primary: #0071bd;
+  --color-primary-hover: #005a9e;
+  --color-secondary: #065985;
   --color-accent: #06b6d4;
   --color-ink: #0b1120;
   --color-ink-soft: #111a2e;
@@ -20,7 +20,7 @@
   --color-text-on-dark-muted: #94a3b8;
   --color-surface: #ffffff;
   --color-surface-subtle: #f8fafc;
-  --color-surface-tint: #eef2ff;
+  --color-surface-tint: #e0f2fe;
   --color-border: #e2e8f0;
   --color-border-strong: #94a3b8;
   --color-success: #15803d;
@@ -29,8 +29,8 @@
   --color-error-bg: #fef2f2;
   --color-warning-bg: #fef3c7;
   --color-warning-text: #92400e;
-  --color-focus: #6366f1;
-  --color-focus-dark: #a5b4fc;
+  --color-focus: #0071bd;
+  --color-focus-dark: #7dd3fc;
 
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -60,7 +60,44 @@
 
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
   --shadow-md: 0 8px 24px -8px rgb(15 23 42 / 0.12);
-  --shadow-glow: 0 0 80px rgb(124 58 237 / 0.25);
+  --shadow-glow: 0 0 80px rgb(0 113 189 / 0.28);
+  --shadow-neu-primary:
+    -4px -4px 10px rgb(255 255 255 / 0.9), 5px 6px 14px rgb(0 82 140 / 0.34),
+    inset 0 2px 3px rgb(255 255 255 / 0.42), inset 0 -3px 5px rgb(0 40 72 / 0.36);
+  --shadow-neu-primary-hover:
+    -5px -5px 12px rgb(255 255 255 / 0.95), 6px 8px 18px rgb(0 82 140 / 0.42),
+    inset 0 2px 4px rgb(255 255 255 / 0.48), inset 0 -3px 6px rgb(0 36 66 / 0.4);
+  --shadow-neu-primary-dark:
+    -3px -3px 8px rgb(255 255 255 / 0.07), 6px 8px 18px rgb(2 6 23 / 0.62),
+    0 0 20px rgb(0 113 189 / 0.28), inset 0 2px 3px rgb(255 255 255 / 0.42),
+    inset 0 -3px 5px rgb(0 40 72 / 0.42);
+  --shadow-neu-primary-dark-hover:
+    -4px -4px 10px rgb(255 255 255 / 0.1), 7px 10px 22px rgb(2 6 23 / 0.7),
+    0 0 26px rgb(0 113 189 / 0.4), inset 0 2px 4px rgb(255 255 255 / 0.48),
+    inset 0 -3px 6px rgb(0 36 66 / 0.45);
+  --shadow-neu-primary-active:
+    inset 3px 4px 8px rgb(0 38 69 / 0.58), inset -2px -2px 6px rgb(125 211 252 / 0.26),
+    0 1px 2px rgb(15 23 42 / 0.12);
+  --shadow-neu-secondary:
+    -5px -5px 11px rgb(255 255 255 / 0.95), 5px 6px 14px rgb(15 23 42 / 0.13),
+    inset 0 2px 2px rgb(255 255 255 / 0.95), inset 0 -2px 4px rgb(148 163 184 / 0.32);
+  --shadow-neu-secondary-hover:
+    -6px -6px 13px rgb(255 255 255 / 1), 6px 8px 16px rgb(15 23 42 / 0.17),
+    inset 0 2px 3px rgb(255 255 255 / 1), inset 0 -3px 5px rgb(148 163 184 / 0.36);
+  --shadow-neu-secondary-dark:
+    -3px -3px 8px rgb(255 255 255 / 0.08), 6px 8px 18px rgb(2 6 23 / 0.55),
+    inset 0 2px 2px rgb(255 255 255 / 0.95), inset 0 -3px 5px rgb(148 163 184 / 0.4);
+  --shadow-neu-secondary-dark-hover:
+    -4px -4px 10px rgb(255 255 255 / 0.12), 7px 10px 22px rgb(2 6 23 / 0.65),
+    inset 0 2px 3px rgb(255 255 255 / 1), inset 0 -3px 5px rgb(148 163 184 / 0.45);
+  --shadow-neu-secondary-active:
+    inset 3px 4px 8px rgb(148 163 184 / 0.45), inset -3px -3px 7px rgb(255 255 255 / 0.92),
+    0 1px 2px rgb(15 23 42 / 0.08);
+  --shadow-neu-ghost:
+    -3px -3px 8px rgb(255 255 255 / 0.06), 5px 7px 16px rgb(2 6 23 / 0.5),
+    inset 0 1.5px 2px rgb(255 255 255 / 0.28), inset 0 -2.5px 5px rgb(2 6 23 / 0.42);
+  --shadow-neu-ghost-active:
+    inset 3px 4px 8px rgb(2 6 23 / 0.62), inset -2px -2px 5px rgb(255 255 255 / 0.12);
 
   --breakpoint-xs: 22.5rem;
   --container-site: 75rem;
@@ -70,8 +107,8 @@
 }
 
 :root {
-  --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  --header-h: 5.0rem;
+  --gradient-brand: linear-gradient(135deg, #0071bd 0%, #065985 100%);
+  --header-h: 5rem;
 }
 
 @keyframes reveal-up {
@@ -90,7 +127,7 @@
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 100%);
+  background-image: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -106,8 +143,8 @@
 
 @utility glow-brand {
   background-image:
-    radial-gradient(28% 36% at 72% 22%, rgb(124 58 237 / 0.16), transparent 70%),
-    radial-gradient(24% 32% at 18% 8%, rgb(79 70 229 / 0.14), transparent 70%);
+    radial-gradient(28% 36% at 72% 22%, rgb(6 89 133 / 0.24), transparent 70%),
+    radial-gradient(24% 32% at 18% 8%, rgb(0 113 189 / 0.18), transparent 70%);
 }
 
 @utility eyebrow {
@@ -128,6 +165,30 @@
 @keyframes orbit-ccw {
   to {
     transform: rotate(-360deg);
+  }
+}
+
+@keyframes hero-aura {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes holo-scan {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-50%) rotateX(74deg) scale(0.96);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(-50%) rotateX(74deg) scale(1.03);
   }
 }
 

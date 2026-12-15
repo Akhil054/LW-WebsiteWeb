@@ -75,27 +75,29 @@ export const MegaMenu = ({ menu, isOpen, isActive, onOpenChange }: MegaMenuProps
         id={panelId}
         hidden={!isOpen}
         className={cn(
-          'absolute top-full left-1/2 z-50 -translate-x-1/2 pt-3',
-          isWide ? 'w-[min(52rem,calc(100vw-4rem))]' : 'w-[min(36rem,calc(100vw-4rem))]'
+          'absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2.5',
+          isWide ? 'w-[min(46rem,calc(100vw-3rem))]' : 'w-[min(34rem,calc(100vw-3rem))]'
         )}
       >
         <div className="overflow-hidden rounded-panel border border-border bg-white text-text shadow-md">
-          <div className={cn('grid gap-6 p-6', isWide && 'grid-cols-2')}>
+          <div className={cn('grid gap-6 p-5', isWide && 'grid-cols-2')}>
             {menu.groups.map((group) => (
-              <div key={group.title}>
-                <p className="eyebrow mb-3 text-text-muted">{group.title}</p>
-                <ul className={cn('grid gap-1', !isWide && 'sm:grid-cols-2')}>
+              <div key={group.title} className="min-w-0 overflow-hidden">
+                <p className="eyebrow mb-2.5 text-text-muted">{group.title}</p>
+                <ul className={cn('grid gap-0.5', !isWide && 'sm:grid-cols-2')}>
                   {group.links.map((link) => (
-                    <li key={link.href}>
+                    <li key={link.href} className="min-w-0">
                       <Link
                         href={link.href}
                         onClick={() => onOpenChange(id, false)}
-                        className="flex gap-3 rounded-input p-2.5 transition-colors hover:bg-surface-subtle"
+                        className="flex min-w-0 items-center gap-2.5 rounded-input px-2.5 py-2 transition-colors hover:bg-surface-subtle"
                       >
-                        <IconChip name={link.icon} className="size-10" />
-                        <span className="min-w-0">
-                          <span className="block text-small font-semibold">{link.label}</span>
-                          <span className="mt-0.5 block text-small leading-snug text-text-secondary">
+                        <IconChip name={link.icon} className="size-8 shrink-0 [&_svg]:size-4" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-small font-semibold">
+                            {link.label}
+                          </span>
+                          <span className="block truncate text-xs text-text-secondary">
                             {link.description}
                           </span>
                         </span>
@@ -106,15 +108,25 @@ export const MegaMenu = ({ menu, isOpen, isActive, onOpenChange }: MegaMenuProps
               </div>
             ))}
           </div>
-          <div className="border-t border-border bg-surface-subtle px-6 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border bg-surface-subtle px-5 py-2.5">
             <Link
               href={menu.footer.href}
               onClick={() => onOpenChange(id, false)}
-              className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="inline-flex min-h-9 items-center gap-2 text-small font-semibold text-primary hover:underline"
             >
               {menu.footer.label}
               <Icon name="arrowRight" size={16} />
             </Link>
+            {menu.secondaryFooter && (
+              <Link
+                href={menu.secondaryFooter.href}
+                onClick={() => onOpenChange(id, false)}
+                className="inline-flex min-h-9 items-center gap-2 text-small font-semibold text-primary hover:underline"
+              >
+                {menu.secondaryFooter.label}
+                <Icon name="arrowRight" size={16} />
+              </Link>
+            )}
           </div>
         </div>
       </div>

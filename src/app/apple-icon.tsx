@@ -1,7 +1,13 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { ImageResponse } from 'next/og';
 
 export const size = { width: 180, height: 180 };
 export const contentType = 'image/png';
+
+const ICON_DATA_URI = `data:image/png;base64,${readFileSync(
+  path.join(process.cwd(), 'src/app/icon.png')
+).toString('base64')}`;
 
 const AppleIcon = () =>
   new ImageResponse(
@@ -12,27 +18,11 @@ const AppleIcon = () =>
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundImage: 'linear-gradient(135deg, #4F46E5, #7C3AED)',
+        backgroundColor: '#0B1120',
       }}
     >
-      <svg width="120" height="120" viewBox="0 0 32 32">
-        <path
-          d="M9 9v14h6"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M14 13l2.5 10 3-7 3 7L25 9"
-          fill="none"
-          stroke="#A5F3FC"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={ICON_DATA_URI} alt="" width={144} height={144} />
     </div>,
     size
   );

@@ -17,10 +17,10 @@ test.describe('accessibility (axe)', () => {
   test('no violations with menus open', async ({ page }, testInfo) => {
     await page.goto('/');
     if (isDesktop(testInfo)) {
-      await page.getByRole('button', { name: 'Services' }).click();
+      await page.getByRole('button', { name: 'Product & Services' }).click();
     } else {
       await page.getByRole('button', { name: 'Open menu' }).click();
-      await page.locator('summary', { hasText: 'Products' }).click();
+      await page.locator('summary', { hasText: 'Product & Services' }).click();
     }
     const { all } = await runAxe(page);
     expect(all, describeViolations(all)).toEqual([]);

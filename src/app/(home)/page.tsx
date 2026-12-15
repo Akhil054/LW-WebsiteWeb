@@ -1,14 +1,11 @@
-import { ROUTE_BUILDERS, ROUTES } from '@/constants/routeConstants';
-import type { EcosystemItem } from '@/types/ecosystem';
 import { ArrowLink } from '@/components/ui/ArrowLink';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CardGrid } from '@/components/sections/CardGrid';
-import { LogoWall } from '@/components/sections/LogoWall';
 import { ServiceCard } from '@/components/sections/ServiceCard';
 import { buildMetadata } from '@/utils/seo';
 import { Hero } from './components/Hero';
-import { IndustryTiles } from './components/IndustryTiles';
 import { WhyChooseUs } from './components/WhyChooseUs';
 import { ContactForm } from '../contact-us/components/ContactForm';
 import { CustomerGrid } from '@/components/customers/CustomerGrid';
@@ -17,10 +14,8 @@ import { COMPANY } from '@/data/common/company';
 import { PRIMARY_CTAS } from '@/data/common/cta';
 import { PAGE_SEO } from '@/data/pages';
 import { CUSTOMERS_PAGE } from '@/data/pages/customers';
-import { ECOSYSTEM_HOME_IDS, HERO_ORBIT_IDS, HOME_PAGE } from '@/data/pages/home';
+import { HOME_PAGE } from '@/data/pages/home';
 import { PRODUCTS_PAGE } from '@/data/pages/products';
-import { getEcosystemItemsByIds } from '@/data/records/ecosystem';
-import { INDUSTRIES } from '@/data/records/industries';
 import { PRODUCTS } from '@/data/records/products';
 import { SERVICES } from '@/data/records/services';
 import { fetchPublishedCustomers } from '@/services/customer/customerService';
@@ -28,26 +23,10 @@ import { customerLogoSrc, customerProductName } from '@/utils/customers';
 
 export const metadata = buildMetadata(PAGE_SEO.home);
 
-
 export const revalidate = 60;
 
-const withLogo = (items: EcosystemItem[]) =>
-  items.flatMap((item) => (item.logo ? [{ id: item.id, name: item.name, logo: item.logo }] : []));
-
-const orbit = {
-  inner: withLogo(getEcosystemItemsByIds(HERO_ORBIT_IDS.inner)),
-  outer: withLogo(getEcosystemItemsByIds(HERO_ORBIT_IDS.outer)),
-};
-
-const industries = INDUSTRIES.map((industry) => ({
-  urlId: industry.urlId,
-  name: industry.name,
-  icon: industry.icon,
-  href: ROUTE_BUILDERS.anchor(ROUTES.INDUSTRIES, industry.urlId),
-}));
-
 const HomePage = async () => {
-  const { hero, enquiry } = HOME_PAGE;
+  const { hero, about, careers, enquiry } = HOME_PAGE;
   const customers = (await fetchPublishedCustomers())
     .slice(0, HOME_PAGE.customers.limit)
     .map((customer) => ({
@@ -63,11 +42,28 @@ const HomePage = async () => {
         title={hero.title}
         subtitle={hero.subtitle}
         ctas={hero.ctas}
-        orbit={orbit}
-        illustrationLabel={hero.illustrationLabel}
-        orbitLabel={hero.orbitLabel}
+        modelLabel={hero.modelLabel}
+        interactionHint={hero.interactionHint}
       />
-      <Section id="products" labelledBy="products-heading">
+      <Section id="about" labelledBy="about-heading">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              id="about-heading"
+              title={about.title}
+              intro={about.intro}
+              className="lg:mb-6"
+            />
+            <ArrowLink href={about.viewAll.href} label={about.viewAll.label} />
+          </div>
+          <div className="grid gap-4 text-body-lg text-text-secondary lg:col-span-7 lg:self-center">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </Section>
+      <Section id="products" labelledBy="products-heading" tone="subtle">
         <SectionHeading
           id="products-heading"
           title={HOME_PAGE.products.title}
@@ -87,7 +83,6 @@ const HomePage = async () => {
       </Section>
       <CardGrid
         id="services"
-        tone="subtle"
         title={HOME_PAGE.services.title}
         intro={HOME_PAGE.services.intro}
         items={SERVICES}
@@ -96,20 +91,6 @@ const HomePage = async () => {
         renderItem={(service) => <ServiceCard service={service} />}
         viewAll={HOME_PAGE.services.viewAll}
       />
-      <Section id="technology" labelledBy="technology-heading">
-        <SectionHeading
-          id="technology-heading"
-          title={HOME_PAGE.technology.title}
-          intro={HOME_PAGE.technology.intro}
-        />
-        <LogoWall items={getEcosystemItemsByIds(ECOSYSTEM_HOME_IDS)} className="-mx-2" />
-        <div className="mt-6">
-          <ArrowLink
-            href={HOME_PAGE.technology.viewAll.href}
-            label={HOME_PAGE.technology.viewAll.label}
-          />
-        </div>
-      </Section>
       {customers.length > 0 && (
         <CustomerGrid
           id="customers"
@@ -121,18 +102,29 @@ const HomePage = async () => {
           viewAll={HOME_PAGE.customers.viewAll}
         />
       )}
-      <IndustryTiles
-        title={HOME_PAGE.industries.title}
-        intro={HOME_PAGE.industries.intro}
-        industries={industries}
-        viewAll={HOME_PAGE.industries.viewAll}
-      />
       <WhyChooseUs
-        tone="subtle"
         title={HOME_PAGE.whyChooseUs.title}
         items={HOME_PAGE.whyChooseUs.items}
         stats={HOME_PAGE.whyChooseUs.stats}
       />
+      <Section id="careers" labelledBy="careers-heading" tone="subtle">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <SectionHeading
+            id="careers-heading"
+            title={careers.title}
+            intro={careers.intro}
+            className="mb-0!"
+          />
+          <LinkButton
+            href={careers.cta.href}
+            variant="secondary"
+            icon="arrowRight"
+            className="shrink-0 self-start sm:self-center"
+          >
+            {careers.cta.label}
+          </LinkButton>
+        </div>
+      </Section>
       <Section id="enquiry" labelledBy="enquiry-heading">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">

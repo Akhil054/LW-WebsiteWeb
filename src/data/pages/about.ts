@@ -108,9 +108,14 @@ export const ABOUT_PAGE = {
     title: 'Modern Technology, Applied Pragmatically',
     paragraphs: [
       'We work across web, mobile, cloud, data and AI, choosing proven technologies that fit each product and team.',
-      'See the frameworks, cloud platforms and services we build with.',
+      'Our engineering stack spans React, Next.js, Flutter, Node.js, Spring Boot, PostgreSQL, Docker, AWS, Azure, Google Cloud and modern payment and mapping APIs.',
     ],
     cta: { label: 'Technology & Collaboration Ecosystem', icon: 'arrowRight' },
+  },
+  industries: {
+    title: 'Industries We Serve',
+    intro: 'Where our digital products and engineering teams have the most hands-on experience.',
+    viewAll: { label: 'Explore industry solutions', href: ROUTES.INDUSTRIES },
   },
   leadership: {
     title: 'Leadership Team',

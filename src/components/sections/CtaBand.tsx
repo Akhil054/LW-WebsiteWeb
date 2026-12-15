@@ -22,7 +22,7 @@ export const CtaBand = ({ id = 'cta', title, subtitle, ctas }: CtaBandProps) => 
           {subtitle && (
             <p className="mx-auto mt-4 max-w-2xl text-body-lg text-white/90">{subtitle}</p>
           )}
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
             {ctas.map((cta, index) => (
               <LinkButton
                 key={cta.href + cta.label}

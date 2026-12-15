@@ -10,15 +10,20 @@ beforeEach(() => useNavigationZustand.getState().reset());
 
 const ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '/' },
-  { id: 'services', label: 'Services', href: '/services', megaMenu: 'services' },
+  {
+    id: 'products-services',
+    label: 'Product & Services',
+    href: '/products',
+    megaMenu: 'products-services',
+  },
   { id: 'contact', label: 'Contact Us', href: '/contact-us' },
   { id: 'demo', label: 'Request a Demo', href: '/request-a-demo', isCta: true },
 ];
 
 const MENUS: MegaMenuConfig[] = [
   {
-    id: 'services',
-    label: 'Services',
+    id: 'products-services',
+    label: 'Product & Services',
     groups: [
       {
         title: 'Sales',

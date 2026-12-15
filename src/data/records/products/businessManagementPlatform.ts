@@ -5,7 +5,7 @@ export const BUSINESS_MANAGEMENT_PLATFORM: Product = {
   name: 'Business Management Platform',
   icon: 'layoutDashboard',
   initials: 'BM',
-  hue: 239,
+  hue: 204,
   category: 'Business operations & workflows',
   isDemo: true,
   audience: 'B2B',
@@ -90,7 +90,11 @@ export const BUSINESS_MANAGEMENT_PLATFORM: Product = {
         { label: 'Approvals', value: '5', trend: 'Waiting' },
       ],
       rows: [
-        { label: 'Order #5821 · Store 3', status: 'Packing', value: '14 items' },
+        {
+          label: 'Order #5821 · Store 3',
+          status: 'Packing',
+          value: '14 items',
+        },
         { label: 'PO #219 · Supplier', status: 'Approval', value: 'Level 2' },
         { label: 'SKU 1180 · Warehouse', status: 'Low stock', value: '8 left' },
       ],

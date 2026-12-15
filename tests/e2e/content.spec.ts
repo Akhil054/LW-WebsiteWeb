@@ -27,7 +27,7 @@ test.describe('product-company content', () => {
     });
   }
 
-  test('home hero has the headline, four CTAs in order, no trust row, orbiting logos', async ({
+  test('home hero has the headline, four CTAs in order, no trust row, interactive 3D robot', async ({
     page,
   }) => {
     await page.goto('/');
@@ -44,11 +44,11 @@ test.describe('product-company content', () => {
     ]);
     await expect(hero.getByText(/Trusted by/)).toHaveCount(0);
     await expect(
-      hero.getByRole('group', { name: 'Technologies we build with' }).locator('li')
-    ).toHaveCount(10);
+      hero.getByRole('group', { name: 'Interactive 3D Android Programmer robot' })
+    ).toBeVisible();
   });
 
-  test('home sections in showcase order: 1 + 4 products, 4 × 2 services, logo wall', async ({
+  test('home sections in showcase order: about, 1 + 4 products, 4 × 2 services, customers, careers, enquiry', async ({
     page,
   }) => {
     await page.goto('/');
@@ -56,21 +56,19 @@ test.describe('product-company content', () => {
       .locator('main > section')
       .evaluateAll((sections) => sections.map((section) => section.id).filter(Boolean));
     expect(order).toEqual([
+      'about',
       'products',
       'services',
-      'technology',
       'customers',
-      'industries',
       'why-choose-us',
+      'careers',
       'enquiry',
     ]);
     await expect(page.locator('#products article')).toHaveCount(5);
     await expect(page.locator('#products').getByText('B2B + B2C')).toHaveCount(2);
     await expect(page.locator('#services li')).toHaveCount(8);
     await expect(page.locator('#services').getByText('Learn more')).toHaveCount(0);
-    await expect(page.locator('#technology li')).toHaveCount(12);
     await expect(page.locator('#customers article')).toHaveCount(3);
-    await expect(page.locator('#industries li')).toHaveCount(8);
     await expect(page.locator('#why-choose-us ol > li')).toHaveCount(8);
     await expect(page.locator('main')).not.toContainText(/sample|placeholder|concept|partnership/i);
   });

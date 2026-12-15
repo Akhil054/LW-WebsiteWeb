@@ -5,7 +5,7 @@ export const AI_AUTOMATION_PLATFORM: Product = {
   name: 'AI Automation Platform',
   icon: 'bot',
   initials: 'AI',
-  hue: 262,
+  hue: 195,
   category: 'AI workflow & process automation',
   isDemo: true,
   audience: 'B2B',

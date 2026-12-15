@@ -37,7 +37,7 @@ export const PageHero = ({
         <p className="eyebrow mb-4 text-focus-dark">{eyebrow}</p>
         <h1 className="text-h1 font-extrabold text-white">{title}</h1>
         <p className="mt-5 max-w-prose text-body-lg text-text-on-dark">{subtitle}</p>
-        {ctas && ctas.length > 0 && <CtaGroup ctas={ctas} className="mt-8 flex flex-wrap gap-3" />}
+        {ctas && ctas.length > 0 && <CtaGroup ctas={ctas} className="mt-8 flex flex-wrap gap-4" />}
         {children}
       </div>
       {aside && <div className="lg:col-span-6">{aside}</div>}

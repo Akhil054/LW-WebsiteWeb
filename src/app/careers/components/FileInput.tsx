@@ -57,7 +57,7 @@ export const FileInput = ({
         onBlur={onBlur}
         className={inputClass(
           Boolean(error),
-          'cursor-pointer file:mr-4 file:cursor-pointer file:rounded-input file:border-0 file:bg-surface-tint file:px-3 file:py-1.5 file:font-semibold file:text-primary-hover'
+          'cursor-pointer file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-surface-tint file:px-4 file:py-1.5 file:font-semibold file:text-primary-hover file:shadow-neu-secondary'
         )}
       />
       {file && (

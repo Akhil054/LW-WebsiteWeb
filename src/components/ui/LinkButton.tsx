@@ -67,7 +67,7 @@ interface CtaGroupProps {
 }
 
 export const CtaGroup = ({ ctas, size = 'lg', className }: CtaGroupProps) => (
-  <div className={className ?? 'flex flex-wrap gap-3'}>
+  <div className={className ?? 'flex flex-wrap gap-4'}>
     {ctas.map((cta) => (
       <LinkButton
         key={cta.href + cta.label}
